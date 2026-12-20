@@ -1,6 +1,6 @@
 namespace integration_webhook;
 import std;
-import .internal.core;
+import .internal.integration_webhook_core;
 
 struct WebhookResult {
     ok:              bool = false,
@@ -19,7 +19,7 @@ fn webhook_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn compute_sig(secret: const u8[:], ts: i64, payload: const u8[:]) -> u64 {
-    return core::sign_event(secret, ts, payload);
+    return integration_webhook_core::sign_event(secret, ts, payload);
 }
 
 fn dispatch_event(
@@ -34,14 +34,14 @@ fn dispatch_event(
     http_status:  i64,
     retry_after:  i64,
 ) -> WebhookResult {
-    if !core::is_https(endpoint) || max_skew < 0 {
+    if !integration_webhook_core::is_https(endpoint) || max_skew < 0 {
         return WebhookResult { ok: false, rc: 1, .. };
     }
-    let drift = core::abs_i64(now_sec - event_ts);
+    let drift = integration_webhook_core::abs_i64(now_sec - event_ts);
     if drift > max_skew {
         return WebhookResult { ok: false, rc: 2, .. };
     }
-    if core::sign_event(secret, event_ts, payload) != sig {
+    if integration_webhook_core::sign_event(secret, event_ts, payload) != sig {
         return WebhookResult { ok: false, rc: 3, .. };
     }
     if http_status == 429 {

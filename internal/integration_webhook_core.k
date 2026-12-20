@@ -1,4 +1,4 @@
-namespace core;
+namespace integration_webhook_core;
 import std;
 
 fn is_https(u: const u8[:]) -> bool { return u.len >= 9 && u[..8] == "https://"; }
