@@ -21,5 +21,13 @@ fn main() {
 
     // 03: isolated replay
     assert(integration_webhook::dispatch_event("https://a.io/h", "whsec", 100, 70, 30, "{\"ok\":1}", sig, false, 200, 0).ok);
+    // diagnostic coverage
+    assert(integration_webhook::webhook_diagnostic(0) == "ok");
+    assert(integration_webhook::webhook_diagnostic(1) == "webhook_endpoint_must_be_https");
+    assert(integration_webhook::webhook_diagnostic(2) == "webhook_timestamp_outside_window");
+    assert(integration_webhook::webhook_diagnostic(3) == "webhook_signature_mismatch");
+    assert(integration_webhook::webhook_diagnostic(4) == "rate_limited_retry_after");
+    assert(integration_webhook::webhook_diagnostic(99) == "unknown_webhook_error");
+    assert(integration_webhook::webhook_diagnostic(-1) == "unknown_webhook_error");
     print("E2E OK");
 }

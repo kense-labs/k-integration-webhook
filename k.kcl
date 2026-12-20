@@ -1,6 +1,6 @@
 package {
     name = "integration_webhook"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K0583 K 回调事件分发 (网络服务 / 应用集成)"
