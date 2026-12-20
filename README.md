@@ -1,6 +1,6 @@
 # k-integration-webhook
 
-K0583 · 回调事件分发 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0583 · 回调事件分发 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 回调事件签名校验与分发器：强制 HTTPS 端点、时间窗防重放、签名匹配、事件 ID 去重及 429 限流重试时间返回。
 
@@ -11,7 +11,7 @@ K0583 · 回调事件分发 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import integration_webhook;`：
 
 ```sh
-k add kense-labs/k-integration-webhook --version "^0.1.0"
+k add kense-labs/k-integration-webhook --version "^0.1.1"
 k lock
 k audit
 ```
