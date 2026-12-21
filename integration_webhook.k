@@ -9,7 +9,7 @@ struct WebhookResult {
     retry_after_sec: i64  = 0,
 }
 
-fn webhook_diagnostic(rc: i64) -> const u8[:] {
+inline fn webhook_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "webhook_endpoint_must_be_https"; }
     if rc == 2 { return "webhook_timestamp_outside_window"; }
@@ -18,11 +18,11 @@ fn webhook_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_webhook_error";
 }
 
-fn compute_sig(secret: const u8[:], ts: i64, payload: const u8[:]) -> u64 {
+inline fn compute_sig(secret: const u8[:], ts: i64, payload: const u8[:]) -> u64 {
     return integration_webhook_core::sign_event(secret, ts, payload);
 }
 
-fn dispatch_event(
+inline fn dispatch_event(
     endpoint:     const u8[:],
     secret:       const u8[:],
     event_ts:     i64,
